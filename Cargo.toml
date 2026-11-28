@@ -1,0 +1,23 @@
+[package]
+name = "scroll-wallpaper"
+version = "0.1.0"
+edition = "2024"
+description = "A Niri-aware scrolling wallpaper daemon for GTK 4"
+license = "MIT"
+repository = "https://github.com/zeiaibengkui/scroll-wallpaper"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+gdk-pixbuf = { version = "0.22", features = ["v2_42"] }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_24"] }
+gtk4-layer-shell = "0.9"
+log = "0.4"
+niri-ipc = "26.4"
+serde = { version = "1.0", features = ["derive"] }
+simplelog = "0.12"
+toml = "1.2"
+
+[profile.release]
+lto = "thin"
+strip = true

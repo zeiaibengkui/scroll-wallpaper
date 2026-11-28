@@ -1,0 +1,26 @@
+[general]
+animation_ms = 800
+initial_camera_x = -0.10
+initial_camera_y = 0.0
+camera_x_per_column = 0.11
+camera_y_per_workspace = 0.10
+fov_degrees = 70
+focused_fov_degrees = 64
+fov_transform = "nonlinear"
+background = "#000000"
+fit = "cover"
+tile = false
+
+[[layers]]
+image = "../assets/star-layer.svg"
+x = 0.0
+y = 0.0
+z = 2.0
+animation_ms = 800
+
+[[layers]]
+image = "../assets/mountain-layer.svg"
+x = 0.0
+y = 0.0
+z = 1.0
+animation_ms = 800

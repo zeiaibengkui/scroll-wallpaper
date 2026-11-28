@@ -1,0 +1,4 @@
+// Minimal compositor config for a disposable nested Niri smoke test.
+// No startup services or user-specific rules are imported.
+input {}
+layout {}
