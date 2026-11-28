@@ -41,14 +41,30 @@ Let
 - \(a_x\) be `camera_x_per_column`;
 - \(a_y\) be `camera_y_per_workspace`.
 
+Direction signs are
+
+$$
+\sigma_x =
+\begin{cases}
++1, & \texttt{reverse\_x} = \text{false}, \\
+-1, & \texttt{reverse\_x} = \text{true},
+\end{cases}
+\qquad
+\sigma_y =
+\begin{cases}
++1, & \texttt{reverse\_y} = \text{false}, \\
+-1, & \texttt{reverse\_y} = \text{true}.
+\end{cases}
+$$
+
 The camera position is
 
 $$
-C_x = x_0 + (c - 1)a_x,
+C_x = x_0 + (c - 1)a_x\sigma_x,
 $$
 
 $$
-C_y = y_0 + (w - 1)a_y.
+C_y = y_0 + (w - 1)a_y\sigma_y.
 $$
 
 Negative values of \(x_0\) bias the initial scene to the left.

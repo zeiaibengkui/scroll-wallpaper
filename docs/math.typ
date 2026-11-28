@@ -66,14 +66,18 @@ $
   a_x & = "camera_x_per_column", & a_y & = "camera_y_per_workspace".
 $
 
+The direction signs are $sigma_x = -1$ when `reverse_x` is enabled and $+1$
+otherwise. Likewise, $sigma_y = -1$ when `reverse_y` is enabled and $+1$
+otherwise.
+
 The camera position is
 
 $
-  C_x = x_0 + (c - 1) a_x,
+  C_x = x_0 + (c - 1) a_x sigma_x,
 $ <eq:camera-x>
 
 $
-  C_y = y_0 + (w - 1) a_y.
+  C_y = y_0 + (w - 1) a_y sigma_y.
 $ <eq:camera-y>
 
 Negative $x_0$ biases the initial view to the left.

@@ -19,6 +19,12 @@ struct Point {
     y: f64,
 }
 
+impl Point {
+    fn new(x: f64, y: f64) -> Self {
+        Self { x, y }
+    }
+}
+
 #[derive(Debug, Clone, Copy)]
 pub struct ObserverOptions {
     pub count: usize,
@@ -49,6 +55,8 @@ struct SurfaceState {
     initial_camera_y: f64,
     camera_x_per_column: f64,
     camera_y_per_workspace: f64,
+    reverse_x: bool,
+    reverse_y: bool,
     base_fov: f64,
     focused_fov: f64,
     current_fov: f64,
@@ -285,6 +293,8 @@ impl SurfaceState {
             initial_camera_y: settings.initial_camera_y,
             camera_x_per_column: settings.camera_x_per_column,
             camera_y_per_workspace: settings.camera_y_per_workspace,
+            reverse_x: settings.reverse_x,
+            reverse_y: settings.reverse_y,
             base_fov: settings.fov_degrees,
             focused_fov: settings.focused_fov_degrees,
             current_fov: settings.fov_degrees,
@@ -303,11 +313,12 @@ impl SurfaceState {
         let column = view.map(|view| view.active_column).unwrap_or(1);
         let workspace = view.map(|view| view.workspace_index).unwrap_or(1);
 
-        let camera = Point {
-            x: self.initial_camera_x + (column.saturating_sub(1)) as f64 * self.camera_x_per_column,
-            y: self.initial_camera_y
-                + (workspace.saturating_sub(1)) as f64 * self.camera_y_per_workspace,
-        };
+        let camera = camera_position(
+            Point::new(self.initial_camera_x, self.initial_camera_y),
+            Point::new(self.camera_x_per_column, self.camera_y_per_workspace),
+            (column, workspace),
+            (self.reverse_x, self.reverse_y),
+        );
         let has_focused_window = view.is_some_and(|view| view.focused_window_id.is_some());
         let target_fov = if has_focused_window {
             self.focused_fov
@@ -645,6 +656,21 @@ fn nonlinear_offset(value: f64, span: f64) -> f64 {
     span * (value * NONLINEAR_GAIN).tanh()
 }
 
+fn camera_position(
+    initial: Point,
+    step: Point,
+    (column, workspace): (usize, u8),
+    (reverse_x, reverse_y): (bool, bool),
+) -> Point {
+    let direction_x = if reverse_x { -1.0 } else { 1.0 };
+    let direction_y = if reverse_y { -1.0 } else { 1.0 };
+
+    Point {
+        x: initial.x + (column.saturating_sub(1)) as f64 * step.x * direction_x,
+        y: initial.y + (workspace.saturating_sub(1)) as f64 * step.y * direction_y,
+    }
+}
+
 fn fov_scale(current_fov: f64, base_fov: f64, transform: FovTransform) -> f64 {
     let scale = match transform {
         FovTransform::Linear => base_fov / current_fov,
@@ -736,5 +762,17 @@ mod tests {
         let nonlinear = fov_scale(64.0, 70.0, FovTransform::Nonlinear);
         assert!(linear > 1.0);
         assert!(nonlinear > linear);
+    }
+
+    #[test]
+    fn reverse_flags_invert_camera_axes() {
+        let initial = Point::new(-0.1, 0.0);
+        let step = Point::new(0.11, 0.10);
+        let forward = camera_position(initial, step, (2, 3), (false, false));
+        let reversed = camera_position(initial, step, (2, 3), (true, true));
+        assert!(forward.x > 0.0);
+        assert!(forward.y > 0.0);
+        assert!(reversed.x < 0.0);
+        assert!(reversed.y < 0.0);
     }
 }

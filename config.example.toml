@@ -10,6 +10,10 @@ initial_camera_y = 0.0
 camera_x_per_column = 0.11
 camera_y_per_workspace = 0.10
 
+# Set either option to true to invert that camera axis.
+reverse_x = true
+reverse_y = true
+
 fov_degrees = 70
 focused_fov_degrees = 64
 fov_transform = "nonlinear" # true tan() perspective or linear approximation

@@ -159,6 +159,8 @@ Relative image paths are resolved relative to the configuration file. A leading
 | `initial_camera_y` | Initial vertical camera position. | `0.0` |
 | `camera_x_per_column` | Camera movement per Niri column. | `0.11` |
 | `camera_y_per_workspace` | Camera movement per workspace. | `0.10` |
+| `reverse_x` | Invert horizontal camera movement direction. | `true` |
+| `reverse_y` | Invert vertical camera movement direction. | `true` |
 | `fov_degrees` | FOV when no monitored window is focused. | `70` |
 | `focused_fov_degrees` | FOV while a window is focused. Must not exceed `fov_degrees`. | `64` |
 | `fov_transform` | `nonlinear` for true `tan(fov/2)` perspective, or `linear` as an approximation. | `nonlinear` |
@@ -341,6 +343,14 @@ camera_y_per_workspace = 0.10
 
 Smaller movement values reduce the camera travel. A more negative
 `initial_camera_x` starts farther left.
+
+Window and scene movement use the same signed camera axis. If your preferred
+Niri direction is visually opposite, set one axis without changing the layers:
+
+```toml
+reverse_x = true
+reverse_y = true
+```
 
 ### FOV change is too strong
 

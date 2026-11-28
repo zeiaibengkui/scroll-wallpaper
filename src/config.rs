@@ -25,6 +25,8 @@ pub struct General {
     pub initial_camera_y: f64,
     pub camera_x_per_column: f64,
     pub camera_y_per_workspace: f64,
+    pub reverse_x: bool,
+    pub reverse_y: bool,
     pub fov_degrees: f64,
     pub focused_fov_degrees: f64,
     pub fov_transform: FovTransform,
@@ -42,6 +44,8 @@ pub struct OutputOverride {
     pub initial_camera_y: Option<f64>,
     pub camera_x_per_column: Option<f64>,
     pub camera_y_per_workspace: Option<f64>,
+    pub reverse_x: Option<bool>,
+    pub reverse_y: Option<bool>,
     pub fov_degrees: Option<f64>,
     pub focused_fov_degrees: Option<f64>,
     pub fov_transform: Option<FovTransform>,
@@ -86,6 +90,8 @@ pub struct OutputSettings {
     pub initial_camera_y: f64,
     pub camera_x_per_column: f64,
     pub camera_y_per_workspace: f64,
+    pub reverse_x: bool,
+    pub reverse_y: bool,
     pub fov_degrees: f64,
     pub focused_fov_degrees: f64,
     pub fov_transform: FovTransform,
@@ -112,6 +118,8 @@ impl Default for General {
             initial_camera_y: 0.0,
             camera_x_per_column: 0.11,
             camera_y_per_workspace: 0.10,
+            reverse_x: true,
+            reverse_y: true,
             fov_degrees: 70.0,
             focused_fov_degrees: 64.0,
             fov_transform: FovTransform::Nonlinear,
@@ -169,6 +177,12 @@ impl Config {
         let camera_y_per_workspace = o
             .and_then(|o| o.camera_y_per_workspace)
             .unwrap_or(self.general.camera_y_per_workspace);
+        let reverse_x = o
+            .and_then(|o| o.reverse_x)
+            .unwrap_or(self.general.reverse_x);
+        let reverse_y = o
+            .and_then(|o| o.reverse_y)
+            .unwrap_or(self.general.reverse_y);
         let fov_degrees = o
             .and_then(|o| o.fov_degrees)
             .unwrap_or(self.general.fov_degrees);
@@ -233,6 +247,8 @@ impl Config {
             initial_camera_y,
             camera_x_per_column,
             camera_y_per_workspace,
+            reverse_x,
+            reverse_y,
             fov_degrees,
             focused_fov_degrees,
             fov_transform,
@@ -369,6 +385,8 @@ mod tests {
             initial_camera_y = 0.1
             camera_x_per_column = 0.07
             camera_y_per_workspace = 0.05
+            reverse_x = true
+            reverse_y = false
             fov_degrees = 72
             focused_fov_degrees = 60
             fov_transform = "linear"
@@ -387,6 +405,8 @@ mod tests {
         assert_eq!(output.initial_camera_y, 0.1);
         assert_eq!(output.camera_x_per_column, 0.07);
         assert_eq!(output.camera_y_per_workspace, 0.05);
+        assert!(output.reverse_x);
+        assert!(!output.reverse_y);
         assert_eq!(output.fov_degrees, 72.0);
         assert_eq!(output.focused_fov_degrees, 58.0);
         assert_eq!(output.fov_transform, FovTransform::Linear);
